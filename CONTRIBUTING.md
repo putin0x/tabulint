@@ -1,15 +1,28 @@
-# Contributing
+# Contributing to tabulint
 
-Thanks for considering a contribution to tabulint.
+Thank you for considering a contribution.
 
-## Before opening a pull request
+## Ways to contribute
 
-1. Check existing issues to avoid duplicating work.
-2. For a significant change, open an issue first to discuss the approach.
-3. Keep changes focused and include tests for bug fixes or new behavior.
-4. Update documentation when user-facing behavior changes.
+- Report a reproducible bug.
+- Suggest a focused feature.
+- Improve examples or documentation.
+- Add tests for edge cases.
+- Submit a code change.
 
-## Local setup
+## Before starting
+
+For larger changes, open an issue first so the scope can be discussed. Check existing issues and pull requests to avoid duplicated work.
+
+## Pull request expectations
+
+- Keep each pull request focused.
+- Explain the user problem being solved.
+- Include tests for bug fixes and new behavior where practical.
+- Update documentation when behavior or commands change.
+- Be respectful in reviews and discussions.
+
+## Development checks
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -17,11 +30,4 @@ pytest
 ruff check .
 ```
 
-## Pull requests
-
-Please explain:
-- what problem the change solves
-- what behavior changed
-- how you tested it
-
-Be respectful and constructive in reviews. Small documentation and test improvements are welcome too.
+Please do not submit generated files, credentials, private data, or unrelated formatting changes.

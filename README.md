@@ -1,63 +1,64 @@
 # tabulint
 
-**A small, practical CSV quality checker for the command line.**
+A lightweight, dependency-free Python command-line tool for finding common data-quality issues in CSV files.
 
-`tabulint` scans CSV files and reports common data-quality problems before they cause trouble downstream:
+`tabulint` helps catch structural problems in CSV files before they enter a spreadsheet, database, or data pipeline.
 
-- duplicate column names
-- rows with too many or too few fields
-- completely empty rows
-- duplicate data rows
-- columns that are entirely empty
+## What it checks
 
-It is designed to be predictable, dependency-free, and easy to use in scripts and CI.
+- Duplicate column names
+- Rows with too many or too few fields
+- Completely empty rows
+- Duplicate data rows
+- Columns that contain no values
 
-## Install
+## Quick start
 
-For development:
+Clone the repository:
 
 ```bash
 git clone https://github.com/putin0x/tabulint.git
 cd tabulint
-python -m pip install -e ".[dev]"
+python -m pip install -e .
 ```
 
-## Quick start
+Check a file:
 
 ```bash
-tabulint data/customers.csv
+tabulint examples/customers.csv
 ```
 
-Example output:
-
-```text
-data/customers.csv
-  ERROR  line 4: expected 3 fields, found 4
-  WARN   duplicate row first seen at line 2
-  WARN   column 'phone' is entirely empty
-
-Summary: 1 error, 2 warnings
-```
-
-Use a non-zero exit code when errors are found:
+Use a semicolon delimiter:
 
 ```bash
-tabulint data/customers.csv
-echo $?
+tabulint examples/customers.csv --delimiter ";"
 ```
 
-## Options
+Get JSON output for scripts:
 
 ```bash
-tabulint --help
-tabulint data.csv --delimiter ";"
-tabulint data.csv --strict
-tabulint data.csv --json
+tabulint examples/customers.csv --json
 ```
 
-- `--delimiter`: set the one-character field delimiter.
-- `--strict`: treat warnings as errors for the exit code.
-- `--json`: print machine-readable JSON.
+Treat warnings as failures in automation:
+
+```bash
+tabulint examples/customers.csv --strict
+```
+
+## Example
+
+Input:
+
+```csv
+id,name,email
+1,Ada,ada@example.com
+2,Grace,
+2,Grace,
+3,Lin
+```
+
+The checker reports the row with a missing field and the repeated data row.
 
 ## Development
 
@@ -67,17 +68,28 @@ pytest
 ruff check .
 ```
 
+## Project principles
+
+- **Small scope:** focus on common CSV quality checks.
+- **No runtime dependencies:** use Python's standard library.
+- **Readable output:** make problems easy to understand.
+- **Automation-friendly:** provide stable exit codes and JSON output.
+
+## Contributing
+
+Bug reports, tests, documentation improvements, and focused feature proposals are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
 ## Project status
 
-This is an early-stage open-source project. Contributions, bug reports, tests, and documentation improvements are welcome. Please check [CONTRIBUTING.md](CONTRIBUTING.md).
+Early-stage project. The feature set and command-line interface may evolve. Please report bugs and share practical use cases through GitHub Issues.
 
 ## Roadmap
 
-- [ ] Add configurable checks
-- [ ] Add support for tab-separated files
-- [ ] Add GitHub Actions examples
-- [ ] Add streaming mode for very large files
-- [ ] Publish package after the API and tests stabilize
+- [ ] Configurable checks
+- [ ] Tab-separated file examples
+- [ ] More malformed-input test cases
+- [ ] GitHub Actions usage documentation
+- [ ] Streaming mode for large files
 
 ## License
 
