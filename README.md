@@ -17,7 +17,7 @@ It is designed to be predictable, dependency-free, and easy to use in scripts an
 For development:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/tabulint.git
+git clone https://github.com/putin0x/tabulint.git
 cd tabulint
 python -m pip install -e ".[dev]"
 ```
